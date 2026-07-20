@@ -1,0 +1,13 @@
+cd /root/ros_workspace
+
+cat <<EOT >> .gitignore
+# Ignore build and devel directories
+build/
+install/
+log/
+
+__pycache__/
+*.pyc
+
+.vscode/
+EOT

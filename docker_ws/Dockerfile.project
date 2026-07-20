@@ -1,0 +1,28 @@
+FROM osrf/ros:humble-desktop
+
+# Evita interazioni a schermo o blocchi durante l'installazione dei pacchetti
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Aggiorna il sistema e installa tutte le dipendenze
+RUN apt-get update && apt-get install -y \
+    git \
+    pcl-tools \
+    python3-colcon-common-extensions \
+    ros-humble-turtlebot3 \
+    ros-humble-turtlebot3-simulations \
+    ros-humble-rtabmap-ros \
+    ros-humble-perception-pcl \
+    ros-humble-pcl-ros \
+    ros-humble-nav2-bringup \
+    ros-humble-xacro \
+    libpcl-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Imposta il modello del TurtleBot3 di default
+ENV TURTLEBOT3_MODEL=waffle
+
+WORKDIR /root/ros_workspace
+
+#Per riconoscere automaticamente i comandi ROS2 e sourcare il workspace
+RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc && \
+    echo "if [ -f /root/ros_workspace/install/setup.bash ]; then source /root/ros_workspace/install/setup.bash; fi" >> ~/.bashrc

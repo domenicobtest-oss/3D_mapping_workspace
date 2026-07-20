@@ -1,0 +1,1 @@
+docker build --rm -t ros:turtlebot3_project -f Dockerfile.project .
